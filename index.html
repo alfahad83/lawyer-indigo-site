@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مكتب الميزان للمحاماة</title>
-<meta name="claude:search" content="قالب موقع عربي لمكتب محاماة يقدم خدمات قانونية للأفراد والشركات. صفحة رئيسية كاملة من الشريط العلوي إلى التذييل: واجهة بأعمدة كلاسيكية، نبذة عن المكتب، مجالات الممارسة بأيقونات، فريق المحامين، أرقام متحركة، نموذج استشارة مجانية، القضايا وبيانات التواصل. ألوان نيلية داكنة مع ذهبي وحركات ظهور عند التمرير، على نمط قوالب مواقع المحامين.">
+<meta name="claude:search" content="قالب موقع عربي لمكتب محاماة يقدم خدمات قانونية للأفراد والشركات. صفحة رئيسية كاملة من الشريط العلوي إلى التذييل: واجهة بأعمدة كلاسيكية، نبذة عن المكتب، مجالات الممارسة بأيقونات، فريق المحامين، أرقام متحركة، نموذج استشارة مجانية، صفحة لجميع المحامين وسيرة كل محامٍ، وبيانات التواصل. ألوان نيلية داكنة مع ذهبي وحركات ظهور عند التمرير، على نمط قوالب مواقع المحامين.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Almarai:wght@400;700;800&family=Aref+Ruqaa:wght@400&display=swap" rel="stylesheet">
@@ -180,24 +180,6 @@ textarea{min-height:120px;resize:vertical}
 @media(max-width:860px){.consult .box{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
 
-/* cases */
-.cases{background:var(--soft);overflow:hidden}
-.track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
-.track::-webkit-scrollbar{display:none}
-.case{flex:0 0 calc((100% - 72px)/4);scroll-snap-align:start;position:relative;aspect-ratio:3/4;border-radius:4px;overflow:hidden;color:#fff;background:var(--ind2)}
-@media(max-width:1000px){.case{flex-basis:calc((100% - 24px)/2)}}
-@media(max-width:560px){.case{flex-basis:82%}}
-.case .art{position:absolute;inset:0;display:grid;place-items:center;font-size:90px;color:rgba(214,189,143,.22);transition:transform .8s,color .5s}
-.case:hover .art{transform:scale(1.15) rotate(-6deg);color:rgba(214,189,143,.4)}
-.case .cap{position:absolute;inset:auto 0 0;padding:26px;background:linear-gradient(0deg,rgba(25,23,53,.95),transparent)}
-.case small{color:var(--gold2);font-weight:700}
-.case h3{font-size:24px;margin-top:4px}
-.case .go{position:absolute;top:20px;left:20px;width:44px;height:44px;border-radius:50%;background:var(--gold);display:grid;place-items:center;transform:scale(0) rotate(-90deg);transition:transform .45s}
-.case:hover .go{transform:none}
-.nav2{display:flex;justify-content:center;gap:10px;margin-top:36px}
-.nav2 button{width:50px;height:50px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:3px;cursor:pointer;transition:background .3s,color .3s}
-.nav2 button:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
-
 /* why + testimonial */
 .why .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
 .why h2{font-size:clamp(32px,4.4vw,48px);margin:8px 0 20px}
@@ -205,10 +187,14 @@ textarea{min-height:120px;resize:vertical}
 .why p{color:var(--mute);margin-bottom:16px}
 .feat{display:grid;gap:18px;margin:26px 0 30px}
 .feat div{display:flex;gap:16px;align-items:flex-start}
-.feat i{flex:none;width:52px;height:52px;border-radius:4px;display:grid;place-items:center;background:var(--soft);color:var(--gold);font-size:20px;transition:background .3s,color .3s}
+.feat i{flex:none;width:52px;height:52px;border-radius:4px;display:grid;place-items:center;background:var(--soft);color:var(--gold);font-size:20px;transition:background .3s,color .3s,transform .35s}
 .feat div:hover i{background:var(--gold);color:#fff}
-.feat b{display:block;font-size:17px}
-.feat span{color:var(--mute);font-size:15px}
+.feat div{padding:6px 0;cursor:default}
+.feat b{display:block;font-size:17px;color:var(--ink);transform-origin:100% 50%;transition:transform .35s,color .35s}
+.feat span{display:block;color:var(--mute);font-size:15px;transform-origin:100% 50%;transition:transform .35s,color .35s}
+.feat div:hover b{color:light-dark(var(--ind),var(--gold2));transform:scale(1.12)}
+.feat div:hover span{color:light-dark(var(--ind),#fff);transform:scale(1.04)}
+.feat div:hover i{transform:scale(1.1)}
 .quote{position:relative;background:var(--ind);color:#fff;padding:clamp(34px,5vw,60px);border-radius:4px}
 .quote .q{font:700 120px/0.6 var(--serif);color:var(--gold)}
 .quote p{font:500 20px/1.9 var(--serif);color:#e6e4f4;margin:20px 0 28px}
@@ -245,6 +231,54 @@ footer .soc a:hover{background:var(--gold);transform:translateY(-4px)}
 @media(max-width:520px){.fg{grid-template-columns:minmax(0,1fr)}}
 .totop{position:fixed;left:22px;bottom:22px;z-index:40;width:48px;height:48px;border-radius:50%;border:0;background:var(--gold);color:#fff;cursor:pointer;opacity:0;transform:translateY(20px);transition:opacity .4s,transform .4s}
 .totop.on{opacity:1;transform:none}
+
+/* lawyers page + bio */
+.pp{display:block;color:#fff}
+.pp .view{position:absolute;top:18px;right:18px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:20px;background:var(--gold);font-size:13px;font-weight:700;opacity:0;transform:translateY(-10px);transition:opacity .4s,transform .4s}
+.pp:hover .view,.pp:focus-visible .view{opacity:1;transform:none}
+.lw{position:fixed;inset:0;z-index:92;background:var(--bg);overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(30px);transition:opacity .45s,transform .45s,visibility 0s .45s}
+.lw.on{visibility:visible;opacity:1;transform:none;transition:opacity .45s,transform .45s}
+.lwh{position:relative;background:var(--ind);color:#fff;padding:60px 0 50px;margin-bottom:34px}
+.lwh small{color:var(--gold2);font-weight:700}
+.lwh h2{font-size:clamp(32px,4.4vw,48px)}
+.lwh p{color:#d2d0e7;max-width:600px;margin-top:8px}
+.lwh .x,.bio .x{position:absolute;top:18px;left:18px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font-size:18px;cursor:pointer;transition:background .3s,transform .3s;z-index:2}
+.lwh .x:hover,.bio .x:hover{background:var(--gold);transform:rotate(90deg)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.chips button{min-height:44px;padding:0 20px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px var(--sans);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.chips button:hover{border-color:var(--gold);color:var(--gold)}
+.chips button.on{background:var(--ind);border-color:var(--ind);color:#fff}
+.lw .people{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.lw .pp{animation:up .6s both}
+.lw .note{margin:24px 0 60px}
+@media(max-width:1000px){.lw .people{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.lw .people{grid-template-columns:repeat(2,minmax(0,1fr))}.lw .pp h3{font-size:18px}.lw .pp .cap{padding:16px}}
+.bio{position:fixed;inset:0;z-index:96;display:grid;place-items:center;padding:20px;visibility:hidden}
+.bio.on{visibility:visible}
+.bio .sh{position:absolute;inset:0;background:rgba(10,9,25,.75);opacity:0;transition:opacity .4s}
+.bio.on .sh{opacity:1}
+.bio .card{position:relative;width:min(940px,100%);max-height:calc(100svh - 40px);overflow-y:auto;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);background:var(--card);border-radius:6px;box-shadow:0 40px 90px rgba(0,0,0,.4);opacity:0;transform:translateY(40px) scale(.96);transition:opacity .45s,transform .45s}
+.bio.on .card{opacity:1;transform:none}
+.bio .pic{background:var(--ind2);min-height:100%}
+.bio .pic svg{width:100%;height:100%;min-height:360px}
+.bio .tx{padding:clamp(26px,4vw,44px)}
+.bio .tx small{color:var(--gold);font-weight:700}
+.bio .tx h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:16px}
+.yrs{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.yrs b{font:800 46px/1 var(--serif);color:var(--gold)}
+.yrs span{font-size:14px;color:var(--mute);line-height:1.5}
+.bio .tx>p{color:var(--mute);margin-bottom:20px}
+.bio h4{font:700 17px var(--serif);margin:0 0 10px;display:flex;gap:10px;align-items:center}
+.bio h4 i{color:var(--gold)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tags span{padding:5px 14px;border-radius:20px;background:var(--soft);border:1px solid var(--line);font-size:14px}
+.bio ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:12px}
+.bio li{display:flex;gap:12px}
+.bio li>i{flex:none;width:40px;height:40px;border-radius:4px;background:var(--soft);color:var(--gold);display:grid;place-items:center}
+.bio li b{display:block;font-size:15px}
+.bio li span span{color:var(--mute);font-size:15px}
+.bio .x{border-color:rgba(255,255,255,.5);background:rgba(25,23,53,.5)}
+@media(max-width:760px){.bio .card{grid-template-columns:minmax(0,1fr)}.bio .pic svg{min-height:0;height:260px}}
 
 /* practice drawer */
 .svc button.more{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font:700 14px var(--sans);color:var(--gold);background:none;border:0;padding:8px 0;cursor:pointer}
@@ -299,7 +333,7 @@ body.lock{overflow:hidden}
       <div><b>الميزان</b><span>للمحاماة والاستشارات القانونية</span></div>
     </a>
     <nav class="main" id="nav">
-      <a href="#home">الرئيسية</a><a href="#about">من نحن</a><a href="#practice">مجالات الممارسة</a><a href="#team">المحامون</a><a href="#cases">القضايا</a><a href="#contact">تواصل معنا</a>
+      <a href="#home">الرئيسية</a><a href="#about">من نحن</a><a href="#practice">مجالات الممارسة</a><a href="#team">المحامون</a><a href="#contact">تواصل معنا</a>
     </nav>
     <a class="tel" href="tel:+966500000000"><span>+966 50 000 0000</span><i class="fa-solid fa-phone"></i></a>
     <button class="burger" id="burger" aria-label="القائمة"><i class="fa-solid fa-bars"></i></button>
@@ -369,7 +403,7 @@ body.lock{overflow:hidden}
 
 <section class="pad team" id="team">
   <div class="wrap">
-    <div class="bar2 rv"><div><small style="color:var(--gold);font-weight:700">فريق العمل</small><h2>شركاء مكتب الميزان</h2></div><a class="btn" href="#team">عرض جميع المحامين <i class="fa-solid fa-arrow-left"></i></a></div>
+    <div class="bar2 rv"><div><small style="color:var(--gold);font-weight:700">فريق العمل</small><h2>شركاء مكتب الميزان</h2></div><a class="btn" href="#lawyers">عرض جميع المحامين <i class="fa-solid fa-arrow-left"></i></a></div>
     <div class="people" id="people"></div>
   </div>
 </section>
@@ -386,6 +420,25 @@ body.lock{overflow:hidden}
   <div class="row rv" id="stats"></div>
   <p class="note">أرقام ونصوص تجريبية — استبدلها ببيانات مكتبك.</p>
 </div>
+
+
+<section class="pad why">
+  <div class="wrap g">
+    <div class="rv r">
+      <small>لماذا نحن</small>
+      <h2>لماذا يختارنا الموكّلون</h2>
+      <p>نجمع بين فهم عميق للأنظمة والخبرة العملية في المحاكم، لنقدّم لك حلاً قانونياً يناسب وضعك الفعلي لا حلاً جاهزاً.</p>
+      <div class="feat" id="feat"></div>
+      <a class="btn" href="#consult">ابدأ الآن <i class="fa-solid fa-arrow-left"></i></a>
+    </div>
+    <div class="quote rv l">
+      <span class="tag">نص تجريبي</span>
+      <div class="q">”</div>
+      <p>تعاملت مع المكتب في نزاع تجاري معقّد، وكان الفريق واضحاً معي من اليوم الأول في تقدير الموقف، ومتابعاً لكل جلسة حتى انتهت القضية.</p>
+      <div class="who"><div>م</div><div><b>اسم الموكّل</b><span>مدير شركة</span></div></div>
+    </div>
+  </div>
+</section>
 
 <section class="pad consult" id="consult">
   <div class="wrap">
@@ -413,32 +466,6 @@ body.lock{overflow:hidden}
   </div>
 </section>
 
-<section class="pad cases" id="cases">
-  <div class="wrap">
-    <div class="head rv"><small>اطّلع على</small><h2>قضايا ترافعنا فيها</h2><i class="bar"></i></div>
-    <div class="track rv" id="track"></div>
-    <div class="nav2"><button id="prev" aria-label="السابق"><i class="fa-solid fa-arrow-right"></i></button><button id="next" aria-label="التالي"><i class="fa-solid fa-arrow-left"></i></button></div>
-  </div>
-</section>
-
-<section class="pad why">
-  <div class="wrap g">
-    <div class="rv r">
-      <small>لماذا نحن</small>
-      <h2>لماذا يختارنا الموكّلون</h2>
-      <p>نجمع بين فهم عميق للأنظمة والخبرة العملية في المحاكم، لنقدّم لك حلاً قانونياً يناسب وضعك الفعلي لا حلاً جاهزاً.</p>
-      <div class="feat" id="feat"></div>
-      <a class="btn" href="#consult">ابدأ الآن <i class="fa-solid fa-arrow-left"></i></a>
-    </div>
-    <div class="quote rv l">
-      <span class="tag">نص تجريبي</span>
-      <div class="q">”</div>
-      <p>تعاملت مع المكتب في نزاع تجاري معقّد، وكان الفريق واضحاً معي من اليوم الأول في تقدير الموقف، ومتابعاً لكل جلسة حتى انتهت القضية.</p>
-      <div class="who"><div>م</div><div><b>اسم الموكّل</b><span>مدير شركة</span></div></div>
-    </div>
-  </div>
-</section>
-
 <section class="cn" id="contact">
   <div class="wrap">
     <div class="head rv"><small>نحن هنا لمساعدتك</small><h2>معلومات التواصل</h2><i class="bar"></i></div>
@@ -460,7 +487,7 @@ body.lock{overflow:hidden}
         <p style="margin-top:18px">مكتب محاماة واستشارات قانونية يخدم الأفراد والشركات بمهنية وسرية.</p>
         <div class="soc"><a href="#" aria-label="إكس"><i class="fa-brands fa-x-twitter"></i></a><a href="#" aria-label="لينكدإن"><i class="fa-brands fa-linkedin-in"></i></a><a href="#" aria-label="إنستغرام"><i class="fa-brands fa-instagram"></i></a><a href="#" aria-label="واتساب"><i class="fa-brands fa-whatsapp"></i></a></div>
       </div>
-      <div><h5>روابط سريعة</h5><ul><li><a href="#about">من نحن</a></li><li><a href="#team">المحامون</a></li><li><a href="#cases">القضايا</a></li><li></li><li><a href="#contact">تواصل معنا</a></li></ul></div>
+      <div><h5>روابط سريعة</h5><ul><li><a href="#about">من نحن</a></li><li><a href="#team">المحامون</a></li><li><a href="#contact">تواصل معنا</a></li></ul></div>
       <div><h5>مجالات الممارسة</h5><ul id="fsvc"></ul></div>
       <div><h5>العنوان</h5><ul><li>طريق الملك فهد، برج الأعمال</li><li>الدور 12، الرياض</li><li dir="ltr" style="text-align:right">+966 50 000 0000</li><li>info@example.com</li></ul></div>
     </div>
@@ -469,6 +496,25 @@ body.lock{overflow:hidden}
 </footer>
 
 <button class="totop" id="totop" aria-label="العودة للأعلى"><i class="fa-solid fa-arrow-up"></i></button>
+<div class="lw" id="lw" role="dialog" aria-modal="true" aria-labelledby="lwT">
+  <div class="lwh"><div class="wrap"><button class="x" aria-label="إغلاق صفحة المحامين"><i class="fa-solid fa-xmark"></i></button><small>فريق العمل</small><h2 id="lwT">جميع المحامين</h2><p>نخبة من المحامين والمستشارين في مختلف مجالات القانون. اضغط على أي محامٍ لقراءة سيرته الذاتية.</p></div></div>
+  <div class="wrap"><div class="chips" id="lwF"></div><div class="people" id="lwG"></div><p class="note">أسماء وسير تجريبية — استبدلها ببيانات فريقك.</p></div>
+</div>
+<div class="bio" id="bio" role="dialog" aria-modal="true" aria-labelledby="bioN">
+  <div class="sh" data-close></div>
+  <div class="card">
+    <button class="x" data-close aria-label="إغلاق السيرة"><i class="fa-solid fa-xmark"></i></button>
+    <div class="pic" id="bioPic"></div>
+    <div class="tx">
+      <small id="bioR"></small><h2 id="bioN"></h2>
+      <div class="yrs"><b id="bioY"></b><span>سنة من الخبرة<br>في المحاماة</span></div>
+      <p id="bioT"></p>
+      <h4><i class="fa-solid fa-scale-balanced"></i> مجالات التخصص</h4><div class="tags" id="bioS"></div>
+      <ul><li><i class="fa-solid fa-graduation-cap"></i><span><b>المؤهل العلمي</b><span id="bioE"></span></span></li><li><i class="fa-solid fa-language"></i><span><b>اللغات</b><span id="bioL"></span></span></li></ul>
+      <a class="btn" href="#consult"><i class="fa-regular fa-calendar-check"></i> احجز استشارة</a>
+    </div>
+  </div>
+</div>
 <div class="dw" id="dw" role="dialog" aria-modal="true" aria-labelledby="dwT">
   <div class="sh" data-close></div>
   <div class="pn">
@@ -493,15 +539,29 @@ const svcs=[
 $('svcs').innerHTML=svcs.map((s,i)=>`<article class="svc rv${i==1?' dk':''}" style="transition-delay:${(i%3)*.12}s"><span class="num">0${i+1}</span><div class="ic"><i class="fa-solid ${s[0]}"></i></div><h3>${s[1]}</h3><p>${s[2]}</p><button class="more" data-i="${i}" aria-haspopup="dialog">اعرف المزيد <i class="fa-solid fa-arrow-left"></i></button></article>`).join('');
 $('fsvc').innerHTML=svcs.map(s=>`<li><a href="#practice">${s[1]}</a></li>`).join('');
 
-const people=[['أحمد إبراهيم السيد','شريك مدير','#4b4785'],['سارة القحطاني','شريكة','#5a4f7d'],['خالد المطيري','شريك','#3f4b7d'],['نورة العتيبي','محامية أولى','#584a78'],['فهد السبيعي','محامٍ أول','#44427d'],['ريم الدوسري','مستشارة قانونية','#514579']];
+// [name, role, colour, female, years, group, specialties, bio, education, languages]
+const people=[
+ ['أحمد إبراهيم السيد','المحامي المؤسس والشريك المدير','#4b4785',0,22,'شركاء',['قانون الشركات','التحكيم التجاري','الأحوال الشخصية'],'أسس المكتب بعد مسيرة طويلة في التقاضي والاستشارات، ويشرف على القضايا الكبرى وفرق العمل. يؤمن بأن نجاح القضية يبدأ من الدراسة الدقيقة والصدق مع الموكّل في تقدير موقفه.','بكالوريوس الشريعة والأنظمة، وماجستير في القانون التجاري','العربية، الإنجليزية'],
+ ['سارة القحطاني','شريكة','#5a4f7d',1,15,'شركاء',['الأحوال الشخصية','الحضانة والنفقة','المواريث'],'تقود ممارسة الأحوال الشخصية في المكتب، وتتميز بقدرتها على الوصول إلى حلول ودية تحفظ استقرار الأسرة قبل اللجوء إلى المحكمة.','بكالوريوس القانون، ودبلوم في الوساطة وحل النزاعات','العربية، الإنجليزية'],
+ ['خالد المطيري','شريك','#3f4b7d',0,17,'شركاء',['القضايا الجنائية','الدفاع في التحقيق','الاستئناف'],'محامٍ متمرس في القضايا الجزائية، يرافق موكّليه من مرحلة التحقيق حتى صدور الحكم النهائي، ويُعرف بمذكرات دفاع محكمة.','بكالوريوس الأنظمة، وماجستير في السياسة الجنائية','العربية'],
+ ['نورة العتيبي','محامية أولى','#584a78',1,10,'محامون',['القضايا العمالية','عقود العمل','التسوية الودية'],'تمثّل الموظفين والمنشآت في النزاعات العمالية، وتساعد الشركات على إعداد لوائح وعقود عمل متوافقة مع الأنظمة.','بكالوريوس القانون','العربية، الإنجليزية'],
+ ['فهد السبيعي','محامٍ أول','#44427d',0,11,'محامون',['العقارات','عقود المقاولات','الإيجار'],'متخصص في نزاعات العقار والمقاولات، ويراجع العقود قبل توقيعها ليحمي موكّليه من المخاطر قبل وقوعها.','بكالوريوس الشريعة والأنظمة','العربية'],
+ ['ريم الدوسري','مستشارة قانونية','#514579',1,8,'مستشارون',['التجارة الإلكترونية','حماية البيانات','الملكية الفكرية'],'تقدّم الاستشارات للمتاجر الإلكترونية والشركات الناشئة في التراخيص وسياسات الخصوصية وتسجيل العلامات التجارية.','بكالوريوس القانون، وشهادة مهنية في حماية البيانات','العربية، الإنجليزية، الفرنسية'],
+ ['عمر الزهراني','محامٍ','#3d4579',0,6,'محامون',['النزاعات التجارية','تحصيل الديون','التنفيذ'],'يتابع دعاوى المطالبات التجارية وتنفيذ الأحكام والسندات، ويحرص على سرعة الإجراءات وإطلاع الموكّل على كل جديد.','بكالوريوس الأنظمة','العربية، الإنجليزية'],
+ ['هند الشمري','محامية','#55497a',1,5,'محامون',['الأحوال الشخصية','قضايا المرأة','الولاية'],'تعمل ضمن فريق الأحوال الشخصية في قضايا النفقة والحضانة والخلع، وتهتم بشرح الخيارات للموكّلات بلغة واضحة.','بكالوريوس القانون','العربية'],
+ ['يوسف الحربي','مستشار قانوني','#424a7e',0,9,'مستشارون',['حوكمة الشركات','الاندماج والاستحواذ','العقود'],'يقدّم الاستشارات للشركات في الحوكمة وهيكلة الصفقات وصياغة الاتفاقيات بين الشركاء والمستثمرين.','بكالوريوس القانون، وماجستير في قانون الأعمال','العربية، الإنجليزية']];
 const avatar=(c,f)=>`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="a${c.slice(1)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="#1b1938"/></linearGradient></defs><rect width="400" height="500" fill="url(#a${c.slice(1)})"/><g fill="#d6bd8f" opacity=".08">${[0,1,2,3].map(i=>`<rect x="${30+i*95}" y="0" width="40" height="500"/>`).join('')}</g><circle cx="200" cy="190" r="74" fill="#cdbfa3"/>${f?'<path d="M118 200q0-112 82-112t82 112q0 60-20 110H138q-20-50-20-110Z" fill="#1d1a33"/><circle cx="200" cy="196" r="62" fill="#d9c9ab"/>':'<path d="M128 170q8-74 72-76t72 76q-30-34-72-34t-72 34Z" fill="#1d1a33"/>'}<path d="M60 500q10-170 140-170t140 170Z" fill="#1d1a33"/><path d="M200 332l-30 18 30 150 30-150Z" fill="#f2efe7"/><path d="M200 352l-10 12 10 70 10-70Z" fill="#b8996a"/></svg>`;
-$('people').innerHTML=people.map((p,i)=>`<article class="pp rv" style="transition-delay:${(i%3)*.12}s">${avatar(p[2],/ة$/.test(p[1]))}<div class="soc"><a href="#" aria-label="لينكدإن"><i class="fa-brands fa-linkedin-in"></i></a><a href="#" aria-label="إكس"><i class="fa-brands fa-x-twitter"></i></a><a href="#contact" aria-label="بريد"><i class="fa-regular fa-envelope"></i></a></div><div class="cap"><h3>${p[0]}</h3><span>${p[1]}</span></div></article>`).join('');
+const card=(p,i,d)=>`<a class="pp rv" href="#lawyer-${i+1}" style="transition-delay:${d}s" aria-label="السيرة الذاتية: ${p[0]}">${avatar(p[2],p[3])}<span class="view"><i class="fa-regular fa-id-card"></i> السيرة الذاتية</span><div class="cap"><h3>${p[0]}</h3><span>${p[1]}</span></div></a>`;
+$('people').innerHTML=people.slice(0,6).map((p,i)=>card(p,i,(i%3)*.12)).join('');
+const groups=['الكل','شركاء','محامون','مستشارون'];
+$('lwF').innerHTML=groups.map((g,k)=>`<button data-g="${g}" class="${k?'':'on'}">${g}</button>`).join('');
+const drawAll=g=>{$('lwG').innerHTML=people.map((p,i)=>[p,i]).filter(([p])=>g=='الكل'||p[5]==g).map(([p,i],k)=>card(p,i,(k%4)*.08).replace('pp rv','pp rv in')).join('')};
+drawAll('الكل');
+$('lwF').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;$('lwF').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));drawAll(b.dataset.g)};
 
 const stats=[['fa-comments',1500,'+','استشارة قانونية'],['fa-trophy',97,'%','نسبة القضايا الناجحة'],['fa-sack-dollar',25,' مليون','ريال مستردة لموكّلينا'],['fa-user-tie',40,'+','محامياً ومستشاراً']];
 $('stats').innerHTML=stats.map(s=>`<div class="st"><i class="fa-solid ${s[0]}"></i><b data-n="${s[1]}" data-s="${s[2]}">0${s[2]}</b><span>${s[3]}</span></div>`).join('');
 
-const cases=[['fa-house-chimney-crack','أحوال شخصية','نزاع حضانة عابر للحدود'],['fa-car-burst','تعويضات','تعويض حادث مروري'],['fa-file-invoice-dollar','تجاري','استرداد مستحقات مقاول'],['fa-user-secret','جنائي','براءة في قضية احتيال'],['fa-shield-halved','حماية بيانات','تسريب بيانات عملاء'],['fa-landmark','ضرائب','اعتراض على ربط زكوي'],['fa-handshake','شركات','فض شراكة بين مؤسسين'],['fa-copyright','ملكية فكرية','حماية علامة تجارية']];
-$('track').innerHTML=cases.map(c=>`<a class="case" href="#cases"><div class="art"><i class="fa-solid ${c[0]}"></i></div><span class="go"><i class="fa-solid fa-arrow-left"></i></span><div class="cap"><small>${c[1]}</small><h3>${c[2]}</h3></div></a>`).join('');
 
 const feat=[['fa-scale-balanced','خبرة في جميع درجات التقاضي','من المحاكم الابتدائية حتى المحكمة العليا.'],['fa-lock','سرية والتزام مهني','معلوماتك محفوظة ولا تُشارك إلا بإذنك.'],['fa-money-bill-wave','أتعاب واضحة','عرض مكتوب للأتعاب قبل بدء العمل، دون مفاجآت.']];
 $('feat').innerHTML=feat.map(f=>`<div><i class="fa-solid ${f[0]}"></i><p style="margin:0"><b>${f[1]}</b><span>${f[2]}</span></p></div>`).join('');
@@ -530,13 +590,6 @@ $('nav').onclick=e=>{if(e.target.tagName=='A')$('nav').classList.remove('open')}
 const count=el=>{const n=+el.dataset.n,s=el.dataset.s,t0=performance.now(),d=reduce?0:1800;const step=t=>{const p=d?Math.min(1,(t-t0)/d):1;el.textContent=Math.round(n*(1-(1-p)**3)).toLocaleString('ar-EG')+s;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}),{threshold:.15});
 document.querySelectorAll('.rv,.head').forEach(el=>io.observe(el));
-
-// carousel
-const tr=$('track'),go=d=>{const c=tr.querySelector('.case');tr.scrollBy({left:d*(c.offsetWidth+24),behavior:reduce?'auto':'smooth'})};
-$('prev').onclick=()=>go(1);$('next').onclick=()=>go(-1);
-tr.tabIndex=0;tr.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')go(-1);if(e.key=='ArrowRight')go(1)});
-let auto=setInterval(()=>{if(reduce)return;const end=Math.abs(tr.scrollLeft)+tr.clientWidth>=tr.scrollWidth-5;end?tr.scrollTo({left:0,behavior:'smooth'}):go(-1)},4000);
-tr.addEventListener('pointerenter',()=>clearInterval(auto));
 
 // practice details: [intro, [[icon, heading, [points]]]]
 const info=[
@@ -578,10 +631,25 @@ const openInfo=i=>{const [ic,t]=svcs[i],[intro,secs]=info[i];lastFocus=document.
  $('dwTabs').innerHTML=secs.map((x,k)=>`<button data-k="${k}">${x[1]}</button>`).join('');
  $('dwB').innerHTML=secs.map((x,k)=>`<section id="dws${k}" style="transition-delay:${.15+k*.08}s"><h3><i class="fa-solid ${x[0]}"></i>${x[1]}</h3><ul>${x[2].map(l=>`<li>${l}</li>`).join('')}</ul></section>`).join('')+'<p class="disc"><i class="fa-solid fa-circle-info"></i>هذه معلومات عامة للتوعية وليست استشارة قانونية؛ تختلف الأحكام بحسب تفاصيل كل حالة وتحديثات الأنظمة. تواصل معنا لدراسة حالتك.</p>';
  $('dwB').scrollTop=0;dw.classList.add('on');document.body.classList.add('lock');dw.querySelector('.x').focus()};
-const closeInfo=()=>{if(!dw.classList.contains('on'))return;dw.classList.remove('on');document.body.classList.remove('lock');lastFocus?.focus()};
+const closeInfo=()=>{if(!dw.classList.contains('on'))return;dw.classList.remove('on');document.body.classList.toggle('lock',lw.classList.contains('on'));lastFocus?.focus()};
 $('svcs').addEventListener('click',e=>{const b=e.target.closest('.more');if(b)openInfo(+b.dataset.i)});
 dw.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){$('dws'+k.dataset.k).scrollIntoView({block:'start'});return}if(e.target.closest('[data-close]'))closeInfo()});
 addEventListener('keydown',e=>{if(e.key=='Escape')closeInfo()});
+
+// lawyers page + bio (routed on #lawyers and #lawyer-N)
+const lw=$('lw'),bio=$('bio');
+const showBio=i=>{const p=people[i];$('bioPic').innerHTML=avatar(p[2],p[3]);$('bioN').textContent=p[0];$('bioR').textContent=p[1];$('bioY').textContent=p[4];$('bioT').textContent=p[7];$('bioE').textContent=p[8];$('bioL').textContent=p[9];$('bioS').innerHTML=p[6].map(x=>`<span>${x}</span>`).join('')};
+const route=()=>{const h=location.hash.slice(1),m=h.match(/^lawyer-(\d+)$/),n=m&&+m[1]-1;
+ if(h=='lawyers'){lw.classList.add('on');bio.classList.remove('on')}
+ else if(m&&people[n]){showBio(n);bio.classList.add('on');bio.querySelector('.x').focus()}
+ else{lw.classList.remove('on');bio.classList.remove('on')}
+ document.body.classList.toggle('lock',lw.classList.contains('on')||bio.classList.contains('on')||dw.classList.contains('on'))};
+addEventListener('hashchange',route);route();
+const closeBio=()=>{location.hash=lw.classList.contains('on')?'lawyers':'team'};
+const closeLw=()=>{location.hash='team'};
+bio.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeBio()});
+lw.querySelector('.x').onclick=closeLw;
+addEventListener('keydown',e=>{if(e.key!='Escape')return;if(bio.classList.contains('on'))closeBio();else if(lw.classList.contains('on'))closeLw()});
 
 // video modal
 $('play').onclick=()=>$('modal').classList.add('on');
