@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مكتب الميزان للمحاماة</title>
-<meta name="claude:search" content="قالب موقع عربي لمكتب محاماة يقدم خدمات قانونية للأفراد والشركات. صفحة رئيسية كاملة من الشريط العلوي إلى التذييل: واجهة بأعمدة كلاسيكية، نبذة عن المكتب، مجالات الممارسة بأيقونات، فريق المحامين، أرقام متحركة، نموذج استشارة مجانية، القضايا، المقالات وبيانات التواصل. ألوان نيلية داكنة مع ذهبي وحركات ظهور عند التمرير، على نمط قوالب مواقع المحامين.">
+<meta name="claude:search" content="قالب موقع عربي لمكتب محاماة يقدم خدمات قانونية للأفراد والشركات. صفحة رئيسية كاملة من الشريط العلوي إلى التذييل: واجهة بأعمدة كلاسيكية، نبذة عن المكتب، مجالات الممارسة بأيقونات، فريق المحامين، أرقام متحركة، نموذج استشارة مجانية، القضايا وبيانات التواصل. ألوان نيلية داكنة مع ذهبي وحركات ظهور عند التمرير، على نمط قوالب مواقع المحامين.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&family=Aref+Ruqaa:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Almarai:wght@400;700;800&family=Aref+Ruqaa:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 :root{color-scheme:light dark;
@@ -19,14 +19,14 @@
   --line:light-dark(#e4e2ee,#302d55);
   --ind:#3b3769;--ind2:#25224a;--ind3:#191735;
   --gold:#b8996a;--gold2:#d6bd8f;
-  --serif:"Amiri",Georgia,serif;--sans:"Tajawal",system-ui,sans-serif}
+  --serif:"Cairo","Almarai",system-ui,sans-serif;--sans:"Almarai","Cairo",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 var(--sans);overflow-x:clip}
 a{color:inherit;text-decoration:none}
 img,svg{display:block}
-h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:800;line-height:1.35;margin:0}
 p{margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 26px;border-radius:3px;font:700 15px var(--sans);background:var(--gold);color:#fff;border:0;cursor:pointer;transition:background .3s,transform .3s}
@@ -75,7 +75,7 @@ nav.main a:hover::after{transform:scaleX(1)}
 .hero .txt{max-width:640px}
 .hero small{display:inline-flex;align-items:center;gap:10px;color:var(--gold2);font-weight:700;font-size:15px}
 .hero small::before{content:"";width:40px;height:1px;background:var(--gold2)}
-.hero h1{font-size:clamp(44px,7vw,84px);margin:18px 0 22px;line-height:1.1}
+.hero h1{font-size:clamp(40px,6.4vw,78px);margin:14px 0 20px;line-height:1.3}
 .hero p{font-size:18px;color:#d5d3e8;max-width:520px}
 .hero .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
 .hero .ld{opacity:0;transform:translateY(30px);animation:up 1s forwards}
@@ -133,8 +133,8 @@ section.pad{padding:110px 0}
 .pp h3{font-size:24px}
 .pp .cap span{color:var(--gold2);font-size:14px;font-weight:700}
 .pp .soc{position:absolute;top:18px;right:18px;display:flex;flex-direction:column;gap:8px}
-.pp .soc a{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--ind);font-size:14px;transform:translateX(70px);transition:transform .4s,background .3s,color .3s}
-.pp:hover .soc a{transform:none}
+.pp .soc a{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--ind);font-size:14px;opacity:0;transform:translateY(-12px) scale(.6);transition:transform .4s,opacity .4s,background .3s,color .3s}
+.pp:hover .soc a,.pp:focus-within .soc a{transform:none;opacity:1}
 .pp .soc a:nth-child(2){transition-delay:.06s}.pp .soc a:nth-child(3){transition-delay:.12s}
 .pp .soc a:hover{background:var(--gold);color:#fff}
 
@@ -211,31 +211,24 @@ textarea{min-height:120px;resize:vertical}
 .feat span{color:var(--mute);font-size:15px}
 .quote{position:relative;background:var(--ind);color:#fff;padding:clamp(34px,5vw,60px);border-radius:4px}
 .quote .q{font:700 120px/0.6 var(--serif);color:var(--gold)}
-.quote p{font:400 22px/1.7 var(--serif);color:#e6e4f4;margin:20px 0 28px}
+.quote p{font:500 20px/1.9 var(--serif);color:#e6e4f4;margin:20px 0 28px}
 .quote .who{display:flex;align-items:center;gap:14px}
 .quote .who div:first-child{width:56px;height:56px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font:700 22px var(--serif)}
 .quote .who span{color:var(--gold2);font-size:14px;display:block}
 .quote .tag{position:absolute;top:18px;left:18px;font-size:12px;color:#bdbad6;border:1px solid rgba(255,255,255,.2);padding:2px 10px;border-radius:20px}
 @media(max-width:900px){.why .g{grid-template-columns:minmax(0,1fr)}}
 
-/* contact + news */
-.cn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:50px}
-.info{background:var(--ind2);color:#fff;padding:44px 38px;border-radius:4px}
-.info h3{font-size:30px;margin-bottom:24px}
-.info div{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
-.info div:last-child{border:0}
-.info i{color:var(--gold2);width:20px;margin-top:6px}
-.info span{color:#d3d1e6}
-.news h3.t{font-size:30px;margin-bottom:24px}
-.post{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
-.post .th{aspect-ratio:1;border-radius:4px;background:var(--ind);display:grid;place-items:center;color:var(--gold2);font-size:36px;transition:transform .4s}
-.post:hover .th{transform:rotate(-4deg) scale(1.05)}
-.post h4{font:700 21px/1.4 var(--serif);margin:0 0 6px;transition:color .3s}
-.post:hover h4{color:var(--gold)}
-.post .m{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 16px}
-.post .m i{color:var(--gold);margin-inline-end:4px}
-@media(max-width:860px){.cn{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.post{grid-template-columns:80px minmax(0,1fr)}}
+/* contact */
+.cn{padding:110px 0 0}
+.info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.info div{text-align:center;padding:40px 24px;background:var(--card);border:1px solid var(--line);border-radius:4px;transition:transform .4s,box-shadow .4s,border-color .4s}
+.info div:hover{transform:translateY(-8px);box-shadow:0 24px 50px rgba(30,28,70,.14);border-color:var(--gold)}
+.info i{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;background:var(--ind);color:var(--gold2);font-size:24px;transition:transform .6s}
+.info div:hover i{transform:rotateY(360deg)}
+.info b{display:block;font:700 19px var(--serif);margin-bottom:6px}
+.info span{color:var(--mute)}
+@media(max-width:960px){.info{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.info{grid-template-columns:minmax(0,1fr)}}
 
 /* footer */
 footer{background:var(--ind3);color:#c9c7de;padding:80px 0 0;margin-top:110px}
@@ -252,6 +245,40 @@ footer .soc a:hover{background:var(--gold);transform:translateY(-4px)}
 @media(max-width:520px){.fg{grid-template-columns:minmax(0,1fr)}}
 .totop{position:fixed;left:22px;bottom:22px;z-index:40;width:48px;height:48px;border-radius:50%;border:0;background:var(--gold);color:#fff;cursor:pointer;opacity:0;transform:translateY(20px);transition:opacity .4s,transform .4s}
 .totop.on{opacity:1;transform:none}
+
+/* practice drawer */
+.svc button.more{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font:700 14px var(--sans);color:var(--gold);background:none;border:0;padding:8px 0;cursor:pointer}
+.svc button.more i{transition:transform .3s}.svc button.more:hover i{transform:translateX(-6px)}
+.dw{position:fixed;inset:0;z-index:95;visibility:hidden}
+.dw.on{visibility:visible}
+.dw .sh{position:absolute;inset:0;background:rgba(10,9,25,.7);opacity:0;transition:opacity .4s}
+.dw.on .sh{opacity:1}
+.dw .pn{position:absolute;inset:0 auto 0 0;width:min(780px,100%);background:var(--bg);display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .55s cubic-bezier(.7,0,.2,1);box-shadow:20px 0 60px rgba(0,0,0,.3)}
+.dw.on .pn{transform:none}
+.dw .hd{position:relative;background:var(--ind);color:#fff;padding:34px clamp(22px,4vw,44px) 30px;overflow:hidden;flex:none}
+.dw .hd .big{position:absolute;left:-20px;bottom:-40px;font-size:170px;color:rgba(255,255,255,.05)}
+.dw .hd .ic{width:64px;height:64px;border-radius:50%;border:1px solid var(--gold2);display:grid;place-items:center;font-size:26px;color:var(--gold2);margin-bottom:16px}
+.dw .hd h2{font-size:clamp(26px,3.6vw,36px)}
+.dw .hd p{color:#d2d0e7;margin-top:8px;max-width:600px}
+.dw .x{position:absolute;top:18px;left:18px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font-size:18px;cursor:pointer;transition:background .3s,transform .3s}
+.dw .x:hover{background:var(--gold);transform:rotate(90deg)}
+.dw .tabs{display:flex;gap:8px;overflow-x:auto;padding:14px clamp(22px,4vw,44px);border-bottom:1px solid var(--line);flex:none;scrollbar-width:none}
+.dw .tabs button{flex:none;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px var(--sans);cursor:pointer}
+.dw .tabs button:hover{border-color:var(--gold);color:var(--gold)}
+.dw .bd{overflow-y:auto;padding:10px clamp(22px,4vw,44px) 30px;flex:1;scroll-behavior:smooth}
+.dw .bd section{padding:24px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
+.dw.on .bd section{opacity:1;transform:none}
+.dw .bd h3{font-size:22px;display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.dw .bd h3 i{width:40px;height:40px;flex:none;border-radius:4px;background:var(--soft);color:var(--gold);display:grid;place-items:center;font-size:16px}
+.dw .bd ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.dw .bd li{position:relative;padding-inline-start:28px}
+.dw .bd li::before{content:"\f00c";font:900 12px "Font Awesome 6 Free";position:absolute;inset-inline-start:0;top:6px;width:18px;height:18px;border-radius:50%;background:rgba(184,153,106,.18);color:var(--gold);display:grid;place-items:center}
+.dw .bd li b{color:var(--ink)}
+.dw .disc{margin-top:22px;padding:14px 16px;border-radius:4px;background:var(--soft);color:var(--mute);font-size:14px;display:flex;gap:10px}
+.dw .disc i{color:var(--gold);margin-top:4px}
+.dw .ft{flex:none;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px clamp(22px,4vw,44px);border-top:1px solid var(--line);background:var(--card)}
+.dw .ft span{color:var(--mute);font-size:14px}
+body.lock{overflow:hidden}
 
 /* modal */
 .modal{position:fixed;inset:0;z-index:90;background:rgba(10,9,25,.85);display:none;place-items:center;padding:20px}
@@ -272,7 +299,7 @@ footer .soc a:hover{background:var(--gold);transform:translateY(-4px)}
       <div><b>الميزان</b><span>للمحاماة والاستشارات القانونية</span></div>
     </a>
     <nav class="main" id="nav">
-      <a href="#home">الرئيسية</a><a href="#about">من نحن</a><a href="#practice">مجالات الممارسة</a><a href="#team">المحامون</a><a href="#cases">القضايا</a><a href="#news">المقالات</a><a href="#contact">تواصل معنا</a>
+      <a href="#home">الرئيسية</a><a href="#about">من نحن</a><a href="#practice">مجالات الممارسة</a><a href="#team">المحامون</a><a href="#cases">القضايا</a><a href="#contact">تواصل معنا</a>
     </nav>
     <a class="tel" href="tel:+966500000000"><span>+966 50 000 0000</span><i class="fa-solid fa-phone"></i></a>
     <button class="burger" id="burger" aria-label="القائمة"><i class="fa-solid fa-bars"></i></button>
@@ -412,19 +439,16 @@ footer .soc a:hover{background:var(--gold);transform:translateY(-4px)}
   </div>
 </section>
 
-<section class="wrap cn" id="contact">
-  <div class="info rv r">
-    <h3>معلومات التواصل</h3>
-    <div><i class="fa-solid fa-phone"></i><span dir="ltr">+966 50 000 0000</span></div>
-    <div><i class="fa-regular fa-envelope"></i><span>info@example.com</span></div>
-    <div><i class="fa-regular fa-clock"></i><span>الأحد – الخميس، 9 صباحاً – 5 مساءً</span></div>
-    <div><i class="fa-solid fa-location-dot"></i><span>طريق الملك فهد، برج الأعمال، الدور 12، الرياض</span></div>
-    <a class="btn" href="#consult" style="margin-top:20px">احجز موعداً</a>
-  </div>
-  <div class="news" id="news">
-    <h3 class="t rv">أحدث المقالات</h3>
-    <div id="posts"></div>
-    <a class="btn" href="#news" style="margin-top:26px">المزيد من المقالات <i class="fa-solid fa-arrow-left"></i></a>
+<section class="cn" id="contact">
+  <div class="wrap">
+    <div class="head rv"><small>نحن هنا لمساعدتك</small><h2>معلومات التواصل</h2><i class="bar"></i></div>
+    <div class="info">
+      <div class="rv"><i class="fa-solid fa-phone"></i><b>اتصل بنا</b><span dir="ltr">+966 50 000 0000</span></div>
+      <div class="rv" style="transition-delay:.1s"><i class="fa-regular fa-envelope"></i><b>البريد الإلكتروني</b><span>info@example.com</span></div>
+      <div class="rv" style="transition-delay:.2s"><i class="fa-regular fa-clock"></i><b>ساعات العمل</b><span>الأحد – الخميس، 9 ص – 5 م</span></div>
+      <div class="rv" style="transition-delay:.3s"><i class="fa-solid fa-location-dot"></i><b>العنوان</b><span>طريق الملك فهد، برج الأعمال، الدور 12، الرياض</span></div>
+    </div>
+    <div style="text-align:center;margin-top:40px"><a class="btn" href="#consult"><i class="fa-regular fa-calendar-check"></i> احجز موعداً</a></div>
   </div>
 </section>
 
@@ -436,7 +460,7 @@ footer .soc a:hover{background:var(--gold);transform:translateY(-4px)}
         <p style="margin-top:18px">مكتب محاماة واستشارات قانونية يخدم الأفراد والشركات بمهنية وسرية.</p>
         <div class="soc"><a href="#" aria-label="إكس"><i class="fa-brands fa-x-twitter"></i></a><a href="#" aria-label="لينكدإن"><i class="fa-brands fa-linkedin-in"></i></a><a href="#" aria-label="إنستغرام"><i class="fa-brands fa-instagram"></i></a><a href="#" aria-label="واتساب"><i class="fa-brands fa-whatsapp"></i></a></div>
       </div>
-      <div><h5>روابط سريعة</h5><ul><li><a href="#about">من نحن</a></li><li><a href="#team">المحامون</a></li><li><a href="#cases">القضايا</a></li><li><a href="#news">المقالات</a></li><li><a href="#contact">تواصل معنا</a></li></ul></div>
+      <div><h5>روابط سريعة</h5><ul><li><a href="#about">من نحن</a></li><li><a href="#team">المحامون</a></li><li><a href="#cases">القضايا</a></li><li></li><li><a href="#contact">تواصل معنا</a></li></ul></div>
       <div><h5>مجالات الممارسة</h5><ul id="fsvc"></ul></div>
       <div><h5>العنوان</h5><ul><li>طريق الملك فهد، برج الأعمال</li><li>الدور 12، الرياض</li><li dir="ltr" style="text-align:right">+966 50 000 0000</li><li>info@example.com</li></ul></div>
     </div>
@@ -445,6 +469,15 @@ footer .soc a:hover{background:var(--gold);transform:translateY(-4px)}
 </footer>
 
 <button class="totop" id="totop" aria-label="العودة للأعلى"><i class="fa-solid fa-arrow-up"></i></button>
+<div class="dw" id="dw" role="dialog" aria-modal="true" aria-labelledby="dwT">
+  <div class="sh" data-close></div>
+  <div class="pn">
+    <div class="hd"><i class="fa-solid big" id="dwBig" aria-hidden="true"></i><button class="x" data-close aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button><div class="ic"><i class="fa-solid" id="dwIc"></i></div><h2 id="dwT"></h2><p id="dwP"></p></div>
+    <nav class="tabs" id="dwTabs" aria-label="أقسام الصفحة"></nav>
+    <div class="bd" id="dwB"></div>
+    <div class="ft"><span>هل لديك قضية في هذا المجال؟</span><a class="btn" href="#consult" data-close><i class="fa-regular fa-calendar-check"></i> احجز استشارة مجانية</a></div>
+  </div>
+</div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="الفيديو التعريفي"><div class="in2"><i class="fa-solid fa-film" style="font-size:40px;color:var(--gold)"></i><h3>الفيديو التعريفي</h3><p>ضع هنا الفيديو التعريفي لمكتبك.</p><button class="btn" id="close" style="margin-top:20px">إغلاق</button></div></div>
 
 <script>
@@ -457,7 +490,7 @@ const svcs=[
  ['fa-briefcase','القضايا العمالية','حماية حقوق الموظفين وأصحاب العمل في الفصل والمستحقات وعقود العمل.'],
  ['fa-helmet-safety','العقارات والإنشاءات','نزاعات المقاولات والتطوير العقاري، وعقود البيع والإيجار وتسجيل الملكيات.'],
  ['fa-cart-shopping','التجارة الإلكترونية','تراخيص المتاجر الإلكترونية وحماية البيانات والملكية الفكرية والعلامات التجارية.']];
-$('svcs').innerHTML=svcs.map((s,i)=>`<article class="svc rv${i==1?' dk':''}" style="transition-delay:${(i%3)*.12}s"><span class="num">0${i+1}</span><div class="ic"><i class="fa-solid ${s[0]}"></i></div><h3>${s[1]}</h3><p>${s[2]}</p><a href="#consult">اعرف المزيد <i class="fa-solid fa-arrow-left"></i></a></article>`).join('');
+$('svcs').innerHTML=svcs.map((s,i)=>`<article class="svc rv${i==1?' dk':''}" style="transition-delay:${(i%3)*.12}s"><span class="num">0${i+1}</span><div class="ic"><i class="fa-solid ${s[0]}"></i></div><h3>${s[1]}</h3><p>${s[2]}</p><button class="more" data-i="${i}" aria-haspopup="dialog">اعرف المزيد <i class="fa-solid fa-arrow-left"></i></button></article>`).join('');
 $('fsvc').innerHTML=svcs.map(s=>`<li><a href="#practice">${s[1]}</a></li>`).join('');
 
 const people=[['عبدالله الراشد','شريك مدير','#4b4785'],['سارة القحطاني','شريكة','#5a4f7d'],['خالد المطيري','شريك','#3f4b7d'],['نورة العتيبي','محامية أولى','#584a78'],['فهد السبيعي','محامٍ أول','#44427d'],['ريم الدوسري','مستشارة قانونية','#514579']];
@@ -473,8 +506,6 @@ $('track').innerHTML=cases.map(c=>`<a class="case" href="#cases"><div class="art
 const feat=[['fa-scale-balanced','خبرة في جميع درجات التقاضي','من المحاكم الابتدائية حتى المحكمة العليا.'],['fa-lock','سرية والتزام مهني','معلوماتك محفوظة ولا تُشارك إلا بإذنك.'],['fa-money-bill-wave','أتعاب واضحة','عرض مكتوب للأتعاب قبل بدء العمل، دون مفاجآت.']];
 $('feat').innerHTML=feat.map(f=>`<div><i class="fa-solid ${f[0]}"></i><p style="margin:0"><b>${f[1]}</b><span>${f[2]}</span></p></div>`).join('');
 
-const posts=[['fa-house-user','كيف يساعدك المحامي في قضايا العنف الأسري؟','أحوال شخصية'],['fa-ship','المطالبة بالتعويض عن الإخلال بعقود النقل','تجاري'],['fa-children','مسؤولية دور الحضانة عن سلامة الأطفال','مدني']];
-$('posts').innerHTML=posts.map(p=>`<a class="post rv" href="#news"><div class="th"><i class="fa-solid ${p[0]}"></i></div><div><h4>${p[1]}</h4><div class="m"><span><i class="fa-regular fa-calendar"></i>12 ديسمبر 2026</span><span><i class="fa-regular fa-user"></i>فريق الميزان</span><span><i class="fa-regular fa-folder"></i>${p[2]}</span></div></div></a>`).join('');
 
 // colonnade drawing
 const colonnade=(id,n,w)=>{let s='';for(let i=0;i<n;i++){const x=40+i*(1200/n);s+=`<g transform="translate(${x} 0)"><rect x="-10" y="110" width="${w+20}" height="26" fill="#2c295a"/><rect x="0" y="136" width="${w}" height="600" fill="url(#cg)"/>${[1,2,3,4,5].map(k=>`<rect x="${k*w/6-2}" y="136" width="3" height="600" fill="#15132e" opacity=".45"/>`).join('')}<rect x="-14" y="736" width="${w+28}" height="64" fill="#1f1d42"/></g>`}$(id).innerHTML=s};
@@ -506,6 +537,51 @@ $('prev').onclick=()=>go(1);$('next').onclick=()=>go(-1);
 tr.tabIndex=0;tr.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')go(-1);if(e.key=='ArrowRight')go(1)});
 let auto=setInterval(()=>{if(reduce)return;const end=Math.abs(tr.scrollLeft)+tr.clientWidth>=tr.scrollWidth-5;end?tr.scrollTo({left:0,behavior:'smooth'}):go(-1)},4000);
 tr.addEventListener('pointerenter',()=>clearInterval(auto));
+
+// practice details: [intro, [[icon, heading, [points]]]]
+const info=[
+ ['من تأسيس الشركة إلى حوكمتها وحل نزاعاتها، نرافق الشركاء والمستثمرين في كل مرحلة وفق نظام الشركات واللوائح ذات العلاقة.',[
+  ['fa-sitemap','أشكال الشركات',['<b>الشركة ذات المسؤولية المحدودة:</b> الأنسب لأغلب المشاريع الصغيرة والمتوسطة، ومسؤولية الشريك محدودة بحصته في رأس المال.','<b>شركة المساهمة والمساهمة المبسطة:</b> للمشاريع الأكبر أو التي تستهدف المستثمرين ورأس المال الجريء.','<b>شركة التضامن والتوصية البسيطة:</b> يُسأل فيها الشركاء المتضامنون عن ديون الشركة في أموالهم الخاصة.','نساعدك في اختيار الشكل الأنسب من حيث المسؤولية والضرائب وسهولة دخول المستثمرين.']],
+  ['fa-user-group','حقوق الشركاء والمساهمين',['الحصول على نصيبه من الأرباح التي يُقرر توزيعها.','الاطلاع على دفاتر الشركة ووثائقها وفق ما يحدده النظام وعقد التأسيس.','حضور الجمعيات أو اجتماعات الشركاء والتصويت على قراراتها.','الاعتراض على القرارات المخالفة للنظام أو لعقد التأسيس، والمطالبة ببطلانها.','حماية حقوق الأقلية من القرارات التي تضر بها لصالح الأغلبية.']],
+  ['fa-file-signature','الحوكمة والعقود',['صياغة عقد التأسيس أو النظام الأساس بما يحمي مصالح جميع الأطراف.','اتفاقيات الشركاء: آلية التخارج، حق الأولوية في الشراء، وتقييم الحصص.','عقود التوريد والتوزيع والامتياز التجاري والوكالات.','سياسات الحوكمة وتعارض المصالح ومسؤوليات المديرين وأعضاء مجلس الإدارة.']],
+  ['fa-handshake-angle','خدماتنا في هذا المجال',['تأسيس الشركات والفروع وتعديل عقودها.','الاندماج والاستحواذ والفحص النافي للجهالة.','فض الشراكات والتصفية.','التمثيل في النزاعات التجارية أمام المحاكم التجارية وهيئات التحكيم.']]]],
+ ['لكل متهم حقوق يكفلها النظام في جميع مراحل الدعوى الجزائية، ووجود محامٍ من اللحظة الأولى قد يغيّر مسار القضية بالكامل.',[
+  ['fa-shield-halved','حقوق المتهم',['<b>الأصل براءة المتهم</b> حتى تثبت إدانته بحكم نهائي.','حق الاستعانة بمحامٍ أو وكيل للدفاع عنه في مرحلتي التحقيق والمحاكمة.','حقه في معرفة التهمة المنسوبة إليه وأسباب القبض عليه.','عدم جواز إيذائه جسدياً أو معنوياً أو تعريضه للتعذيب أو المعاملة المهينة.','حقه في إبلاغ من يرى إبلاغه بالقبض عليه.','حقه في الاعتراض على الحكم الصادر ضده وفق المدد النظامية.']],
+  ['fa-route','مراحل الدعوى الجزائية',['<b>الاستدلال:</b> جمع المعلومات والتحري من جهات الضبط.','<b>التحقيق:</b> تتولاه النيابة العامة، وفيه يُستجوب المتهم وتُجمع الأدلة.','<b>المحاكمة:</b> أمام المحكمة الجزائية المختصة.','<b>الاعتراض:</b> بالاستئناف ثم طلب النقض أمام المحكمة العليا في الحالات التي يحددها النظام.']],
+  ['fa-scale-balanced','حقوق المجني عليه',['المطالبة بالحق الخاص والتعويض عن الضرر المادي والمعنوي.','متابعة سير القضية وتقديم ما لديه من أدلة.','التنازل عن الحق الخاص أو الصلح فيه وفق ما يسمح به النظام.']],
+  ['fa-handshake-angle','خدماتنا في هذا المجال',['الحضور مع الموكّل في التحقيق.','طلبات الإفراج والكفالة.','إعداد مذكرات الدفاع والاعتراض.','تمثيل المجني عليهم في المطالبة بالحق الخاص.']]]],
+ ['تنظم أحكام الأحوال الشخصية العلاقة بين أفراد الأسرة منذ الخطبة والزواج حتى الطلاق والحضانة والميراث. نعرض هنا أهم الحقوق بإيجاز، ويبقى لكل حالة تفاصيلها.',[
+  ['fa-ring','حقوق الزوجة',['<b>المهر:</b> حق خالص للزوجة، لها أن تطالب به كاملاً أو المؤجل منه حسب العقد.','<b>النفقة:</b> تشمل السكن والطعام والكسوة والعلاج بالمعروف وبحسب قدرة الزوج.','<b>الذمة المالية المستقلة:</b> لا يحق للزوج التصرف في مالها أو راتبها دون رضاها.','عدم الإضرار بها مادياً أو معنوياً.','لها أن تشترط في عقد الزواج شروطاً مشروعة، كإكمال الدراسة أو العمل، ويلزم الوفاء بها.']],
+  ['fa-house-user','حقوق الزوج والحقوق المشتركة',['حسن العشرة والاحترام المتبادل بين الزوجين.','طاعة الزوجة لزوجها بالمعروف فيما لا يخالف الشرع ولا يضرها.','التعاون في رعاية الأسرة وتربية الأولاد.','حق التوارث بين الزوجين وثبوت نسب الأولاد.']],
+  ['fa-heart-crack','الطلاق والخلع والفسخ',['<b>الطلاق:</b> يجب توثيقه، وللمطلقة المطالبة بمؤخر المهر ونفقة العدة.','<b>الخلع:</b> للزوجة طلب إنهاء الزواج مقابل عوض تدفعه، كإعادة المهر.','<b>فسخ النكاح:</b> للزوجة طلب الفسخ لأسباب منها الضرر، أو عدم الإنفاق، أو غياب الزوج، أو وجود عيب مؤثر.','قد يحق للمطلقة تعويض إذا ثبت أن الطلاق كان تعسفياً، بحسب الحالة.']],
+  ['fa-children','الحضانة والزيارة ونفقة الأولاد',['<b>مصلحة المحضون</b> هي المعيار الأول في كل قرارات الحضانة.','ترتيب الحضانة يبدأ بالأم ثم الأب ثم أم الأم ثم أم الأب، ثم تقرر المحكمة وفق مصلحة الطفل.','عند بلوغ المحضون خمس عشرة سنة له أن يختار الإقامة مع أي من والديه ما لم تكن مصلحته في غير ذلك.','للطرف غير الحاضن حق زيارة الأولاد واستزارتهم وفق جدول تحدده المحكمة أو يتفق عليه الطرفان.','نفقة الأولاد على الأب، وتشمل السكن والطعام والتعليم والعلاج.']],
+  ['fa-scroll','المواريث والوصايا والولاية',['حصر الورثة وقسمة التركة وفق أحكام الشريعة الإسلامية.','الوصية لغير وارث في حدود ثلث التركة، وما زاد يتوقف على إجازة الورثة.','إقامة الولي أو الوصي على القاصر ومتابعة إدارة أمواله.','إثبات الزواج والطلاق والنسب.']],
+  ['fa-handshake-angle','خدماتنا في هذا المجال',['رفع دعاوى النفقة والحضانة والزيارة وتنفيذ أحكامها.','دعاوى الخلع والفسخ والطلاق وما يترتب عليها.','قسمة التركات والصلح بين الورثة.','الإصلاح الأسري والوساطة قبل اللجوء للقضاء متى أمكن.']]]],
+ ['يحمي نظام العمل حقوق الموظف وصاحب العمل على حد سواء. نساعدك على معرفة مستحقاتك والمطالبة بها، أو على حماية منشأتك من المطالبات غير المستحقة.',[
+  ['fa-id-badge','أبرز حقوق العامل',['عقد عمل مكتوب يحدد الأجر والمهام والمدة.','صرف الأجر في موعده دون استقطاع غير مشروع.','<b>الإجازة السنوية:</b> 21 يوماً على الأقل، تزيد إلى 30 يوماً بعد خمس سنوات متصلة لدى صاحب العمل.','<b>ساعات العمل:</b> لا تزيد عادة على 8 ساعات يومياً أو 48 أسبوعياً، وتُخفّض في رمضان للعاملين المسلمين.','أجر إضافي عن ساعات العمل الإضافية.']],
+  ['fa-coins','مكافأة نهاية الخدمة',['نصف أجر شهر عن كل سنة من السنوات الخمس الأولى.','أجر شهر كامل عن كل سنة بعد ذلك.','يتأثر استحقاقها في حال الاستقالة بمدة الخدمة.','تُحسب على آخر أجر يتقاضاه العامل.']],
+  ['fa-user-xmark','الفصل والتعويض',['إذا أُنهي العقد لسبب غير مشروع استحق الطرف المتضرر تعويضاً يحدده العقد أو النظام.','لا يجوز فصل العامل دون مكافأة أو إشعار إلا في الحالات المحددة نظاماً.','لصاحب العمل حقوق أيضاً، منها التعويض عن ترك العمل دون إشعار أو الإخلال بالعقد.']],
+  ['fa-route','مسار المطالبة',['تُقدَّم المطالبة أولاً لمسار التسوية الودية لدى الجهة المختصة.','إذا لم تتم التسوية تُحال الدعوى إلى المحكمة العمالية.','انتبه لمدد سماع الدعوى العمالية، فالتأخر قد يسقط حقك في المطالبة.']]]],
+ ['العقار من أكبر ما يملكه الإنسان، والخطأ في عقد واحد قد يكلّف كثيراً. نراجع عقودك ونمثلك في نزاعات البيع والإيجار والمقاولات.',[
+  ['fa-house-circle-check','البيع والتملك',['التحقق من سلامة الصك وخلوّه من الرهون والقيود قبل الشراء.','صياغة عقود البيع والعربون وإجراءات الإفراغ.','نزاعات البيع على الخارطة والتأخر في التسليم.','قسمة العقارات المشتركة بين الورثة أو الشركاء.']],
+  ['fa-key','الإيجار',['العقد الموثق في منصة الإيجار الإلكترونية له قوة السند التنفيذي.','حق المؤجر في المطالبة بالأجرة المتأخرة وإخلاء العقار وفق العقد.','حق المستأجر في الانتفاع الهادئ بالعين وصيانتها وفق ما يتفق عليه.']],
+  ['fa-helmet-safety','عقود المقاولات والإنشاءات',['المطالبة بالمستخلصات المتأخرة والأعمال الإضافية.','غرامات التأخير وسحب المشروع.','عيوب التنفيذ ومسؤولية المقاول والمهندس عنها.','مراجعة عقود المقاولات قبل التوقيع لتوزيع المخاطر بعدل.']],
+  ['fa-handshake-angle','خدماتنا في هذا المجال',['مراجعة الصكوك والعقود.','التمثيل في دعاوى الإخلاء والمطالبات الإيجارية.','نزاعات المقاولين والملاك أمام القضاء والتحكيم.','قضايا نزع الملكية والتعويض عنها.']]]],
+ ['التجارة الإلكترونية لها أنظمتها الخاصة في حماية المستهلك والبيانات والملكية الفكرية. نساعد المتاجر الإلكترونية على العمل بثقة وأمان.',[
+  ['fa-store','التزامات المتجر الإلكتروني',['الإفصاح عن هوية التاجر وبيانات التواصل معه وسجله التجاري.','عرض السعر الكامل للمنتج شاملاً الضرائب ورسوم التوصيل.','إصدار فاتورة واضحة للمستهلك.','سياسة واضحة للاسترجاع والاستبدال.']],
+  ['fa-user-check','حقوق المستهلك',['للمستهلك حق فسخ العقد خلال سبعة أيام من استلام المنتج ما لم يستخدمه، مع استثناءات يحددها النظام.','الحصول على المنتج بالمواصفات المعلنة وفي الموعد المحدد.','حماية بياناته وعدم استخدامها لغير الغرض المعلن دون موافقته.']],
+  ['fa-database','حماية البيانات الشخصية',['جمع البيانات بقدر الحاجة وبموافقة صاحبها.','سياسة خصوصية واضحة ومتاحة للمستخدمين.','حماية البيانات من التسريب والإبلاغ عن الحوادث وفق النظام.']],
+  ['fa-copyright','الملكية الفكرية',['تسجيل العلامة التجارية لحماية اسم المتجر وشعاره.','حماية المحتوى والتصاميم من النسخ.','المطالبة بالتعويض عند التعدي على العلامة أو المحتوى.']]]]];
+const dw=$('dw');let lastFocus=null;
+const openInfo=i=>{const [ic,t]=svcs[i],[intro,secs]=info[i];lastFocus=document.activeElement;
+ $('dwIc').className='fa-solid '+ic;$('dwBig').className='fa-solid big '+ic;$('dwT').textContent=t;$('dwP').textContent=intro;
+ $('dwTabs').innerHTML=secs.map((x,k)=>`<button data-k="${k}">${x[1]}</button>`).join('');
+ $('dwB').innerHTML=secs.map((x,k)=>`<section id="dws${k}" style="transition-delay:${.15+k*.08}s"><h3><i class="fa-solid ${x[0]}"></i>${x[1]}</h3><ul>${x[2].map(l=>`<li>${l}</li>`).join('')}</ul></section>`).join('')+'<p class="disc"><i class="fa-solid fa-circle-info"></i>هذه معلومات عامة للتوعية وليست استشارة قانونية؛ تختلف الأحكام بحسب تفاصيل كل حالة وتحديثات الأنظمة. تواصل معنا لدراسة حالتك.</p>';
+ $('dwB').scrollTop=0;dw.classList.add('on');document.body.classList.add('lock');dw.querySelector('.x').focus()};
+const closeInfo=()=>{if(!dw.classList.contains('on'))return;dw.classList.remove('on');document.body.classList.remove('lock');lastFocus?.focus()};
+$('svcs').addEventListener('click',e=>{const b=e.target.closest('.more');if(b)openInfo(+b.dataset.i)});
+dw.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){$('dws'+k.dataset.k).scrollIntoView({block:'start'});return}if(e.target.closest('[data-close]'))closeInfo()});
+addEventListener('keydown',e=>{if(e.key=='Escape')closeInfo()});
 
 // video modal
 $('play').onclick=()=>$('modal').classList.add('on');
